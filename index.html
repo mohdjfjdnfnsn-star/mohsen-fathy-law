@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محسن فتحي | محامٍ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#1b1f3b;--brass:#b08d57;--paper:#f5f5f2;--ink:#1d2033;--muted:#5d6177;--line:#d8d8d2;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Cairo",Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Amiri","Traditional Arabic",serif;margin:0;line-height:1.35}
+.ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:99;background:var(--indigo);color:var(--brass);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:opacity .6s ease,visibility .6s}
+#intro.done{opacity:0;visibility:hidden}
+#intro svg{width:190px;height:auto;overflow:visible}
+#intro .beam{transform-origin:100px 46px;animation:tilt 2.4s ease-in-out .3s both}
+@keyframes tilt{0%{transform:rotate(-13deg)}35%{transform:rotate(10deg)}65%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+#intro .nm{font-family:"Amiri",serif;font-size:clamp(2rem,7vw,3.2rem);color:#fff;font-weight:700;opacity:0;animation:rise .8s 1.2s ease-out both}
+#intro .sb{color:#c9cbe0;opacity:0;animation:rise .8s 1.6s ease-out both}
+#intro .hint{position:absolute;bottom:34px;font-size:.95rem;color:var(--brass);opacity:0;animation:rise .8s 2.2s ease-out both,pulse 1.8s 3s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){#intro *{animation:none!important;opacity:1!important}}
+
+/* hero */
+.hero{background:var(--indigo);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:center;padding-top:64px;padding-bottom:70px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700}
+.role{color:var(--brass);font-size:1.25rem;font-weight:600;margin:6px 0 18px}
+.hero p{color:#d4d6e6;max-width:46ch;margin:0 0 26px;font-size:1.1rem}
+.btn{display:inline-block;text-decoration:none;font:inherit;font-weight:700;padding:12px 26px;border-radius:6px;border:2px solid var(--brass);cursor:pointer}
+.btn.fill{background:var(--brass);color:var(--indigo)}
+.btn.line{color:#fff;margin-inline-start:10px}
+.btn:hover{filter:brightness(1.08)}
+.hero svg{width:100%;max-width:300px;margin:0 auto;display:block;color:var(--brass)}
+
+section{padding:58px 0}
+h2{font-size:2.1rem;margin-bottom:10px}
+.lead{color:var(--muted);margin:0 0 30px;max-width:56ch}
+
+/* areas */
+.areas{display:grid;grid-template-columns:1fr 1fr;column-gap:50px}
+.area{border-top:1px solid var(--line);padding:18px 0 20px}
+.area h3{font-size:1.45rem;color:var(--indigo)}
+.area p{margin:2px 0 0;color:var(--muted)}
+
+/* steps */
+.band{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding-top:14px;border-top:3px solid var(--brass)}
+.steps li::before{content:counter(s);font-family:"Amiri",serif;font-size:2.2rem;color:var(--brass);display:block;line-height:1.1}
+.steps b{display:block;font-size:1.15rem}
+.steps span{color:var(--muted)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+form{display:grid;gap:14px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+input,select,textarea{font:inherit;padding:11px 12px;border:1px solid #bfc0cc;border-radius:6px;background:#fff;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+form button{background:var(--indigo);color:#fff;border:0;border-radius:6px;font:inherit;font-weight:700;padding:14px;cursor:pointer}
+form button:hover{background:#292e57}
+#err{color:#a32018;font-weight:600;min-height:1.5em}
+.side{border-inline-start:3px solid var(--brass);padding-inline-start:22px}
+.side .num{font-family:"Amiri",serif;font-size:2.2rem;color:var(--indigo);text-decoration:none;font-weight:700}
+.side .btn{margin-top:10px;color:var(--indigo)}
+
+footer{background:var(--indigo);color:#b9bcd3;padding:26px 0;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+@media (max-width:780px){
+  .hero .wrap,.contact,.areas,.steps{grid-template-columns:1fr}
+  .hero svg{max-width:200px;order:-1}
+  .btn.line{margin-inline-start:0;margin-top:10px}
+}
+</style>
+</head>
+<body>
+
+<div id="intro" role="button" aria-label="اضغط للدخول إلى الموقع">
+  <svg viewBox="0 0 200 170" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M100 150V40"/><path d="M68 156h64"/><circle cx="100" cy="34" r="6"/>
+      <g class="beam">
+        <path d="M28 46h144"/>
+        <path d="M28 46l-18 50M28 46l18 50M10 96h36a18 14 0 0 1-36 0z"/>
+        <path d="M172 46l-18 50M172 46l18 50M154 96h36a18 14 0 0 1-36 0z"/>
+      </g>
+    </g>
+  </svg>
+  <div class="nm">محسن فتحي</div>
+  <div class="sb">محامٍ</div>
+  <div class="hint">اضغط في أي مكان للدخول</div>
+</div>
+<script>
+/* standalone: opens on any tap, click or key press */
+(function(){
+  var intro = document.getElementById("intro");
+  function open(){ intro.classList.add("done"); }
+  ["click","touchstart","keydown"].forEach(function(ev){ document.addEventListener(ev, open, {once:true}); });
+  intro.addEventListener("click", open);
+})();
+</script>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>محسن فتحي</h1>
+      <div class="role">محامٍ</div>
+      <p>استشارات قانونية وترافع أمام المحاكم، بوضوح وصراحة وسرية تامة. نقف بجانبك في كل خطوة قانونية.</p>
+      <a class="btn fill" href="#contact">ابعت استفسارك</a>
+      <a class="btn line phoneLink" href="#"></a>
+    </div>
+    <svg viewBox="0 0 200 170" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M100 150V40"/><path d="M68 156h64"/><circle cx="100" cy="34" r="6"/>
+        <path d="M28 46h144"/>
+        <path d="M28 46l-18 50M28 46l18 50M10 96h36a18 14 0 0 1-36 0z"/>
+        <path d="M172 46l-18 50M172 46l18 50M154 96h36a18 14 0 0 1-36 0z"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section class="wrap">
+    <h2>مجالات العمل</h2>
+    <p class="lead">اكتب لنا في أي مسألة قانونية، وإن كانت حالتك خارج القائمة.</p>
+    <div class="areas">
+      <div class="area"><h3>القضايا المدنية</h3><p>نزاعات الملكية والتعويضات والمطالبات المالية.</p></div>
+      <div class="area"><h3>القضايا الجنائية</h3><p>الدفاع في مرحلتي التحقيق والمحاكمة.</p></div>
+      <div class="area"><h3>الأحوال الشخصية</h3><p>الزواج والطلاق والنفقة والحضانة والميراث.</p></div>
+      <div class="area"><h3>العقارات والعقود</h3><p>صياغة العقود ومراجعتها وفحص مستندات الملكية.</p></div>
+      <div class="area"><h3>الشركات والأعمال</h3><p>تأسيس الشركات والعقود التجارية والنزاعات بين الشركاء.</p></div>
+      <div class="area"><h3>القضايا العمالية</h3><p>عقود العمل وحقوق العاملين وأصحاب الأعمال.</p></div>
+    </div>
+  </section>
+
+  <div class="band">
+    <section class="wrap">
+      <h2>كيف نبدأ</h2>
+      <p class="lead">ثلاث خطوات بسيطة من أول رسالة.</p>
+      <ol class="steps">
+        <li><b>اكتب استفسارك</b><span>املأ النموذج بالتفاصيل اللي تعرفها، وهيوصلنا على واتساب.</span></li>
+        <li><b>نراجع حالتك</b><span>نقرأ التفاصيل ونرد عليك لنفهم الصورة كاملة.</span></li>
+        <li><b>نحدد الخطوة المناسبة</b><span>نشرح لك موقفك القانوني والخيارات المتاحة قبل أي إجراء.</span></li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="wrap" id="contact">
+    <h2>ابعت استفسارك</h2>
+    <p class="lead">اكتب بياناتك وسؤالك، ولما تدوس على الزرار هتفتح لك رسالة واتساب جاهزة.</p>
+    <div class="contact">
+      <form id="f" novalidate>
+        <label>الاسم<input id="n" type="text" autocomplete="name"></label>
+        <label>رقم الموبايل<input id="p" type="tel" inputmode="tel" dir="ltr" autocomplete="tel"></label>
+        <label>نوع المسألة
+          <select id="t">
+            <option>قضية مدنية</option><option>قضية جنائية</option><option>أحوال شخصية</option>
+            <option>عقارات وعقود</option><option>شركات وأعمال</option><option>قضية عمالية</option><option>أخرى</option>
+          </select>
+        </label>
+        <label>تفاصيل الاستفسار<textarea id="m"></textarea></label>
+        <div id="err" role="alert"></div>
+        <button type="submit">ابعت على واتساب</button>
+      </form>
+      <aside class="side">
+        <p style="margin:0 0 4px;color:var(--muted)">للتواصل المباشر</p>
+        <a class="num ltr phoneLink" href="#"></a><br>
+        <a class="btn line" id="waDirect" target="_blank" rel="noopener" href="#" style="border-color:var(--brass)">كلمنا على واتساب</a>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>محسن فتحي | محامٍ</div>
+    <div>المعلومات في هذا الموقع للتعريف فقط، وليست استشارة قانونية.</div>
+  </div>
+</footer>
+
+<script>
+/* ===== عدّل هنا ===== */
+const PHONE_LOCAL = "01003000673";
+const PHONE_INTL  = "201003000673";   // نفس الرقم بكود مصر للواتساب
+/* ==================== */
+const SHOW = PHONE_LOCAL.replace(/^(\d{4})(\d{3})(\d+)$/, "$1 $2 $3");
+const wa = t => "https://wa.me/" + PHONE_INTL + "?text=" + encodeURIComponent(t);
+
+document.querySelectorAll(".phoneLink").forEach(a => { a.href = "tel:" + PHONE_LOCAL; a.textContent = SHOW; });
+if (document.querySelector(".btn.line.phoneLink")) document.querySelector(".btn.line.phoneLink").textContent = "اتصل: " + SHOW;
+document.getElementById("waDirect").href = wa("السلام عليكم أستاذ محسن، عندي استفسار قانوني.");
+
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = document.getElementById("n").value.trim();
+  const p = document.getElementById("p").value.trim();
+  const t = document.getElementById("t").value;
+  const m = document.getElementById("m").value.trim();
+  const err = document.getElementById("err");
+  if (!n || p.replace(/\D/g, "").length < 10 || !m) {
+    err.textContent = "اكتب الاسم ورقم موبايل صحيح وتفاصيل الاستفسار.";
+    return;
+  }
+  err.textContent = "";
+  window.open(wa("استفسار جديد من الموقع\nالاسم: " + n + "\nالموبايل: " + p + "\nنوع المسألة: " + t + "\nالتفاصيل: " + m), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
